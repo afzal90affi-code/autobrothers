@@ -48,12 +48,11 @@ type NavData = { mainCats: NavMainCat[]; cats: NavCat[] };
 const JUNK = ["test", "delete", "demo", "sample", "dummy", "asdf", "check", "us news"];
 const isJunk = (t?: string) => !!t && JUNK.some((j) => (t || "").toLowerCase().includes(j));
 
-/* pathname → kaunsa section? (sirf in pages pe secondary bar dikhega) */
+/* pathname → kaunsa section? Blog apni category navbar render karta hai. */
 function sectionOf(pathname: string | null): NavSection | null {
   if (!pathname) return null;
   if (pathname === "/shop" || pathname.startsWith("/shop/") || pathname.startsWith("/product/"))
     return "shop";
-  if (pathname === "/blog" || pathname.startsWith("/blog/")) return "blog";
   if (pathname === "/new-cars" || pathname.startsWith("/new-cars/")) return "cars";
   return null;
 }
@@ -63,7 +62,6 @@ function sectionOf(pathname: string | null): NavSection | null {
    useSearchParams static pages pe Suspense maangta hai isliye
    ye chhota component alag hai. Section ke hisaab se:
    - shop → /shop?cat=...  (main categories + second row)
-   - blog → /blog?cat=...
    - cars → /new-cars?brand=...
 ============================================================ */
 function SecondaryBar({ cats, mainCats }: { cats: NavCat[]; mainCats: NavMainCat[] }) {
@@ -97,7 +95,7 @@ export default function Navbar({ onOpenCart, onOpenSearch }: Props) {
     setIsDark(document.documentElement.classList.contains("dark"));
   }, []);
 
-  /* ✅ NAYA: categories ek dafa fetch — sirf shop/blog/cars pages pe
+  /* ✅ NAYA: categories ek dafa fetch — sirf shop/cars pages pe
      (home/about pe fetch hi nahi hota, network bachao) */
   const section = sectionOf(pathname);
 
@@ -222,7 +220,7 @@ export default function Navbar({ onOpenCart, onOpenSearch }: Props) {
           ✅ NAYA — SECONDARY BAR (navbar ke neeche, sticky sath)
           Shop page: main categories chips + click pe uski attached
           categories neeche second row me.
-          Blog/Cars pages: apne apne chips (purana style).
+          Cars page: brands. Blog apni category navbar render karta hai.
           Home/About/Contact pe ye bar bilkul hidden.
       ============================================================ */}
       {section && (

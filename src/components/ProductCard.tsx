@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { useCart } from "../context/CartContext";
+import { watermarkUrl } from "../lib/watermark";
 
 export default function ProductCard({ product }: { product: any }) {
   // ✅ WATERMARK: image seedha nahi — watermark API route se guzar kar aati hai
   //    (server par "autobrothers.pk" bake hota hai — save karo to bhi sath)
   const img = product.img
-    ? `/api/watermark?src=${encodeURIComponent(product.img)}&w=800&q=70`
+    ? watermarkUrl(product.img, 800)
     : null;
   const { addToCart } = useCart();
 

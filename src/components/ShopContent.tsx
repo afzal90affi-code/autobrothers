@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { client } from "../lib/sanityClient";
+import { watermarkUrl } from "../lib/watermark";
 
 /* ============================================================
    TYPES
@@ -53,9 +54,6 @@ const IG_URL = "https://instagram.com/autobrothers.pk";
 const IG_PROFILE_IMG = "https://i.ibb.co/84814xg5/b16b-5542697ff3a9c-1296x.webp";
 
 /* ✅ WATERMARK helper — har image /api/watermark route se jayegi */
-const wm = (url: string, w: number, q = 70) =>
-  `/api/watermark?src=${encodeURIComponent(url)}&w=${w}&q=${q}`;
-
 const norm = (s?: string) => (s || "").toLowerCase().replace(/\s+/g, " ").trim();
 const slugify = (s?: string) =>
   norm(s).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
@@ -354,7 +352,7 @@ function ProductCard({ p }: { p: Prod }) {
   const imgAlt = `${p.title}${p.condition ? ` — ${p.condition} condition` : ""} used auto part${p.model ? `, fits ${p.model}` : ""} — AutoBrothers Pakistan`;
 
   /* ✅ WATERMARK — image seedha nahi, watermark route se */
-  const imgSrc = p.image ? wm(p.image, 600, 70) : null;
+  const imgSrc = p.image ? watermarkUrl(p.image, 600) : null;
   const href = `/product/${p.slug || p._id}`;
 
   return (
@@ -863,7 +861,7 @@ export default function ShopContent({ initialCat = "", initialQ = "" }: Props) {
       {/* ===== 1. HERO BANNER — ✅ v6: ye H1 ab hamesha server HTML me jata hai ===== */}
       <section className="relative overflow-hidden">
         {activeImg && (
-          <img src={wm(activeImg, 1200, 70)} alt={`${activeName} used auto parts — AutoBrothers Pakistan`}
+          <img src={watermarkUrl(activeImg, 1200)} alt={`${activeName} used auto parts — AutoBrothers Pakistan`}
             className="absolute inset-0 h-full w-full object-cover" />
         )}
         <div className={`absolute inset-0 ${
@@ -1020,7 +1018,7 @@ export default function ShopContent({ initialCat = "", initialQ = "" }: Props) {
                 <div className="aspect-[16/9] w-full overflow-hidden bg-gray-100 dark:bg-[#0D1F30]">
                   {m.img ? (
                     <img
-                      src={wm(m.img, 600, 70)}
+                      src={watermarkUrl(m.img, 600)}
                       alt={`${m.name} — used auto parts Pakistan`}
                       loading="lazy"
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -1207,7 +1205,7 @@ export default function ShopContent({ initialCat = "", initialQ = "" }: Props) {
                       <div className="aspect-[4/3] w-full overflow-hidden bg-gray-100 dark:bg-[#0D1F30]">
                         {s.img ? (
                           <img
-                            src={wm(s.img, 600, 70)}
+                            src={watermarkUrl(s.img, 600)}
                             alt={`${s.name} — used auto parts Pakistan`}
                             loading="lazy"
                             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"

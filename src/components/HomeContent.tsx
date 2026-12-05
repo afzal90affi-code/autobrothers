@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { client } from "../lib/sanityClient";
+import { watermarkUrl } from "../lib/watermark";
 import SplashScreen from "./animations/splashscreen";
 import VehicleSelector from "./VehicleSelector";
 import { Car, ChevronRight } from "lucide-react";
@@ -63,9 +64,6 @@ const WA_NUMBER = "923222806245"; // ✅ apna number
 
 /* ✅ WATERMARK helper — har external image /api/watermark route se guzar kar
    aati hai, server par "autobrothers.pk" bake hota hai */
-const wmSrc = (url: string, w: number, q: number) =>
-  `/api/watermark?src=${encodeURIComponent(url)}&w=${w}&q=${q}`;
-
 const fmtDate = (d: string) =>
   d ? new Date(d).toLocaleDateString("en-PK", { day: "numeric", month: "short", year: "numeric" }) : "";
 
@@ -319,7 +317,7 @@ function ProductCard({ p }: { p: Prod }) {
   const imgAlt = `${p.title}${p.condition ? ` — ${p.condition} condition` : ""} used auto part${p.model ? `, fits ${p.model}` : ""} — AutoBrothers Pakistan`;
 
   /* ✅ WATERMARK — image seedha nahi, watermark route se */
-  const imgSrc = p.image ? wmSrc(p.image, 600, 70) : null;
+  const imgSrc = p.image ? watermarkUrl(p.image, 600) : null;
   const href = `/product/${p.slug || p._id}`;
 
   return (
@@ -426,7 +424,7 @@ function CategoryCard({ title, img, href }: { title: string; img?: string; href:
     >
       {img ? (
         <img
-          src={wmSrc(img, 600, 70)}
+          src={watermarkUrl(img, 600)}
           alt={`Used ${title} auto parts — AutoBrothers Pakistan`}
           loading="lazy"
           className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
@@ -605,7 +603,7 @@ function NewsSection() {
                   {p.image ? (
                     /* ✅ WATERMARK route se */
                     <img
-                      src={wmSrc(p.image, 600, 70)}
+                      src={watermarkUrl(p.image, 600)}
                       alt={`${p.title} — AutoBrothers car care blog`}
                       loading="lazy"
                       width={600}
